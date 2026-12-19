@@ -1,7 +1,7 @@
 # 更新日志
 
 A-TAS 4.0 202612200009
-1. 修复开启智能铲除（SmartRemove）时，批量回放通关后进入下一次选卡会崩溃的问题；气球提示（BalloonCaption）同步加入防护
+1. 修复开启智能铲除（SmartRemove）时，在 Ice Level 播放单个录像文件到通关帧后崩溃的问题；气球提示（BalloonCaption）同步加入防护
 2. 使用AvZ2 20260626版本
 
 A-TAS 4.0 202608132306
