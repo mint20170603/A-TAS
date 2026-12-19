@@ -4,7 +4,7 @@
 
 #define UNICODE
 #define ENABLE_COMCTL32_V6
-#define A_TAS_VERSION 202608132306
+#define A_TAS_VERSION 202612200009
 #include <shlobj.h>
 
 #include "AsmFunc.h"
@@ -475,6 +475,8 @@ static bool SmartRemoveSwitch = false;
 void SmartRemove() {
     if (!SmartRemoveSwitch)
         return;
+    if (AGetMainObject() == nullptr)
+        return; // 防崩溃代码
     UpdatePlantMap(); // 遍历一次全场植物，得到一份按格子存储的植物map
     auto Gargantuar = GetHammeringGargInfo(true);
     auto GargantuarSparkle = GetHammeringGargInfo(false);
@@ -956,6 +958,8 @@ void BalloonCaption() {
         PausedCd += AGetPvzBase()->TickMs();
     if (!BalloonWarning)
         return;
+    if (AGetMainObject() == nullptr)
+        return; // 防崩溃代码
     for (auto& Zombie : aAliveZombieFilter) {
         if (Zombie.Type() == ABALLOON_ZOMBIE && isSeedUsableOrHolding(ABLOVER)) {
             if (int(Zombie.Abscissa()) <= -100) {
